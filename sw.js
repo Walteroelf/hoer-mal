@@ -1,8 +1,8 @@
 'use strict';
 /* Offline: zuerst aus dem Netz, ohne Netz aus dem Zwischenspeicher */
-const CACHE = 'hoer-mal-v1';
-const FILES = ['./', 'index.html', 'lehrer.html', 'schueler.html', 'design.css', 'style.css',
-  'js/common.js', 'js/net.js', 'js/lehrer.js', 'js/schueler.js',
+const CACHE = 'hoer-mal-v2';
+const FILES = ['./', 'index.html', 'lehrer.html', 'schueler.html', 'lehrkraft.html', 'lernen.html', 'design.css', 'style.css',
+  'js/common.js', 'js/net.js', 'js/lehrkraft.js', 'js/lernen.js',
   'lib/peerjs.min.js', 'lib/qrcode.js', 'lib/jsQR.js',
   'schriften/andika-400.woff2', 'schriften/andika-700.woff2', 'icons/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

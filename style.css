@@ -39,9 +39,9 @@ select { font: inherit; min-height: 48px; margin-left: var(--a-1); }
 .frage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-1); padding: var(--a-2); }
 .frage .name { flex: 1 1 140px; font-size: var(--gr-2); }
 
-/* Schüler-iPad */
-.schueler { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.schueler .nummer { font-size: var(--gr-2); }
+/* Lern-iPad */
+.lernen { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.lernen .nummer { font-size: var(--gr-2); }
 .zahnrad { min-height: 48px; min-width: 48px; padding: var(--a-1); }
 .lautsprecher { width: min(62vw, 46vh, 380px); aspect-ratio: 1; border-radius: 50%; border: 0; background: var(--app-akzent); color: var(--dunkelblau); cursor: pointer; touch-action: manipulation; }
 .lautsprecher .symbol { width: 60%; height: 60%; stroke-width: 1.6; }

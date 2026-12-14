@@ -1,6 +1,6 @@
 'use strict';
 /*
-  Schüler-iPad.
+  Lern-iPad.
   Der Taster spielt immer nur die aktuelle Frage ab. Zur nächsten Frage führt ausschließlich
   ein Antippen von „Weiter“ auf dem Bildschirm, nie eine Taste.
 */
@@ -116,7 +116,7 @@
   touchOnly($('neuKoppeln'), () => { closeSettings(); couple(''); });
   $('sperre').addEventListener('change', () => { cfg.lockMs = Number($('sperre').value); saveCfg(); $('sperre').blur(); });
 
-  /* ---------- Neue Fragen vom Lehrerinnen-iPad ---------- */
+  /* ---------- Neue Fragen vom Lehrkraft-iPad ---------- */
   async function takeSet(items) {
     const job = incoming = { ids: items.map(q => q.id), missing: new Set() };
     const have = new Set(await DB.keys());
@@ -208,7 +208,7 @@
         if (hit) {
           const r = FT.roomFrom(hit.data);
           if (r) { stopScan(); scanMsg(''); started = true; FT.unlock(); return couple(r); }
-          scanMsg('Das ist nicht der QR-Code vom Lehrerinnen-iPad.');
+          scanMsg('Das ist nicht der QR-Code vom Lehrkraft-iPad.');
         }
       }
       job.timer = setTimeout(look, 150);

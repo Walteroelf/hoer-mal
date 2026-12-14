@@ -1,5 +1,5 @@
 'use strict';
-/* Lehrerinnen-iPad: Fragen aufnehmen, sortieren und an die Schüler-iPads schicken */
+/* Lehrkraft-iPad: Fragen aufnehmen, sortieren und an die Lern-iPads schicken */
 (function () {
   const $ = id => document.getElementById(id);
   const DB = FT.audioDB('lehrer');
@@ -125,10 +125,10 @@
     let t;
     if (netState === 'taken') t = 'Diese Seite ist schon einmal offen. Bitte nur ein Fenster verwenden.';
     else if (netState !== 'open') t = 'verbinde … (Internet nötig)';
-    else if (!kids.size) t = 'bereit, noch kein Schüler-iPad verbunden';
+    else if (!kids.size) t = 'bereit, noch kein Lern-iPad verbunden';
     else {
       const info = [...kids.values()].map(k => !k.n ? 'verbunden' : k.pos >= k.n ? 'fertig' : 'bei Frage ' + (k.pos + 1) + ' von ' + k.n);
-      t = (kids.size === 1 ? 'Schüler-iPad: ' : kids.size + ' Schüler-iPads: ') + info.join(', ');
+      t = (kids.size === 1 ? 'Lern-iPad: ' : kids.size + ' Lern-iPads: ') + info.join(', ');
     }
     $('stand').textContent = t;
   }
@@ -162,7 +162,7 @@
 
   /* ---------- Knöpfe ---------- */
   function paintQrBtn() { $('qrBtn').textContent = $('qrBox').hidden ? 'QR-Code zeigen' : 'QR-Code ausblenden'; }
-  $('qr').appendChild(FT.makeQR(new URL('schueler.html' + FT.netQuery + '#r=' + room, location.href).href));
+  $('qr').appendChild(FT.makeQR(new URL('lernen.html' + FT.netQuery + '#r=' + room, location.href).href));
   $('qrBtn').onclick = () => { $('qrBox').hidden = !$('qrBox').hidden; paintQrBtn(); };
   $('recBtn').onclick = () => { if (rec) stopRecord(); else record(); };
   $('neustart').onclick = () => { broadcast({ t: 'restart' }); say(''); };
