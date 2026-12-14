@@ -2,7 +2,7 @@
 /*
   Lern-iPad.
   Der Taster spielt immer nur die aktuelle Frage ab. Zur nächsten Frage führt ausschließlich
-  ein Antippen von „Weiter“ auf dem Bildschirm, nie eine Taste.
+  ein Antippen von „Weiter“ (hier oder auf dem Lehrkraft-iPad), nie eine Taste.
 */
 (function () {
   const $ = id => document.getElementById(id);
@@ -20,7 +20,7 @@
   let player = null, lastPress = 0, started = false, settings = false, learning = false, scanning = null, note = '';
 
   const savePos = () => { FT.store.set('ft.s.pos', pos); FT.store.set('ft.s.heard', heard); };
-  const report = () => { if (link) link.send({ t: 'pos', i: pos, n: list.length }); };
+  const report = () => { if (link) link.send({ t: 'pos', i: pos, n: list.length, heard, playing: !!player }); };
 
   /* ---------- Anzeige ---------- */
   function render() {
@@ -33,6 +33,7 @@
     $('play').classList.toggle('spielt', !!player);
     $('hinweis').textContent = note || (player ? 'Hör gut zu …' : heard ? 'Noch einmal hören: Taster drücken.' : 'Drücke den Taster.');
     $('weiter').style.visibility = heard && !player ? 'visible' : 'hidden';
+    report();                                           // das Lehrkraft-iPad zeigt denselben Stand
   }
 
   /* ---------- Fragen ---------- */
@@ -53,7 +54,7 @@
     render();
   }
 
-  function goTo(i) { stopPlay(); pos = i; heard = false; note = ''; savePos(); render(); report(); }
+  function goTo(i) { stopPlay(); pos = i; heard = false; note = ''; savePos(); render(); }
 
   // Nur echtes Antippen zählt. Ein durch eine Taste ausgelöster Klick hat detail === 0.
   const touchOnly = (el, fn) => el.addEventListener('click', e => { if (e.detail === 0) return; el.blur(); fn(); });
@@ -145,7 +146,7 @@
       FT.store.set('ft.s.list', list); savePos();
       old.filter(id => !list.includes(id)).forEach(id => DB.del(id));
     }
-    render(); report();
+    render();
   }
 
   function connect() {
@@ -160,6 +161,8 @@
         if (d.t === 'set' && Array.isArray(d.list)) takeSet(d.list).catch(console.error);
         else if (d.t === 'audio') takeAudio(d).catch(e => { console.error(e); note = 'Speichern ging nicht.'; render(); });
         else if (d.t === 'restart') goTo(0);
+        // „Weiter“ vom Lehrkraft-iPad: nur wenn hier noch dieselbe Frage dran ist, sonst würde eine übersprungen
+        else if (d.t === 'next' && d.i === pos && pos < list.length && !player) goTo(pos + 1);
       }
     });
   }

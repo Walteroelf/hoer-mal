@@ -38,6 +38,11 @@ select { font: inherit; min-height: 48px; margin-left: var(--a-1); }
 .liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--a-2); }
 .frage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-1); padding: var(--a-2); }
 .frage .name { flex: 1 1 140px; font-size: var(--gr-2); }
+#fern { display: flex; flex-direction: column; gap: var(--a-2); }
+#fern:empty { display: none; }
+.fern { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-2); }
+.fern .name { flex: 1 1 220px; font-size: var(--gr-2); }
+.fern .knopf.riesig { min-width: 220px; }
 
 /* Lern-iPad */
 .lernen { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

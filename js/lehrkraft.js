@@ -10,7 +10,7 @@
   if (!room) { room = FT.rid(12); FT.store.set('ft.l.room', room); }
   let rec = null;       // laufende Aufnahme
   let player = null, playing = '';
-  const kids = new Map();   // Verbindung -> { pos, n }
+  const kids = new Map();   // Verbindung -> { pos, n, heard, playing, gesendet, zeile }
   let netState = 'connecting';
 
   const save = () => FT.store.set('ft.l.list', list);
@@ -121,16 +121,39 @@
     $('neustart').disabled = !kids.size;
     paintRecBtn(); paintState();
   }
+  // Pro verbundenem Lern-iPad eine Zeile mit „Weiter“, falls dort niemand tippen kann
+  function paintKids() {
+    const box = $('fern'); let nr = 0;
+    kids.forEach((k, c) => {
+      nr++;
+      if (!k.zeile) {
+        const z = k.zeile = document.createElement('div'); z.className = 'karte fern';
+        const text = document.createElement('span'); text.className = 'name';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'knopf weiter riesig'; b.textContent = 'Weiter';
+        b.onclick = () => {
+          const now = kids.get(c);
+          if (!now || now.gesendet === now.pos) return;    // zweimal schnell getippt zählt einmal
+          now.gesendet = now.pos; c.send({ t: 'next', i: now.pos }); paintKids();
+        };
+        z.append(text, b); box.appendChild(z);
+      }
+      const [text, b] = k.zeile.children;
+      const wer = kids.size > 1 ? 'Lern-iPad ' + nr + ': ' : 'Lern-iPad: ';
+      const fertig = k.n > 0 && k.pos >= k.n;
+      text.textContent = wer + (!k.n ? 'noch keine Frage' : fertig ? 'alle Fragen geschafft' :
+        'Frage ' + (k.pos + 1) + ' von ' + k.n + (k.playing ? ', wird gerade gehört' : k.heard ? ', gehört' : ', noch nicht gehört'));
+      b.disabled = !k.n || fertig || k.playing || k.gesendet === k.pos;
+    });
+    [...box.children].forEach(z => { if (![...kids.values()].some(k => k.zeile === z)) z.remove(); });
+  }
   function paintState() {
     let t;
     if (netState === 'taken') t = 'Diese Seite ist schon einmal offen. Bitte nur ein Fenster verwenden.';
     else if (netState !== 'open') t = 'verbinde … (Internet nötig)';
     else if (!kids.size) t = 'bereit, noch kein Lern-iPad verbunden';
-    else {
-      const info = [...kids.values()].map(k => !k.n ? 'verbunden' : k.pos >= k.n ? 'fertig' : 'bei Frage ' + (k.pos + 1) + ' von ' + k.n);
-      t = (kids.size === 1 ? 'Lern-iPad: ' : kids.size + ' Lern-iPads: ') + info.join(', ');
-    }
+    else t = kids.size === 1 ? 'Lern-iPad verbunden' : kids.size + ' Lern-iPads verbunden';
     $('stand').textContent = t;
+    paintKids();
   }
 
   /* ---------- Verbindung ---------- */
@@ -149,12 +172,17 @@
         if (!d) return;
         if (d.t === 'hello') {
           const fresh = !kids.has(c);
-          kids.set(c, { pos: 0, n: 0 });
+          kids.set(c, Object.assign(kids.get(c) || {}, { pos: 0, n: 0, gesendet: undefined }));
           c.send(meta());
           if (fresh) { $('qrBox').hidden = true; paintQrBtn(); }
           render();
         } else if (d.t === 'want' && Array.isArray(d.ids)) sendAudio(c, d.ids);
-        else if (d.t === 'pos' && kids.has(c)) { kids.set(c, { pos: d.i | 0, n: d.n | 0 }); paintState(); }
+        else if (d.t === 'pos' && kids.has(c)) {
+          const k = kids.get(c);
+          Object.assign(k, { pos: d.i | 0, n: d.n | 0, heard: !!d.heard, playing: !!d.playing });
+          if (k.gesendet !== k.pos) k.gesendet = undefined;
+          paintState();
+        }
       });
       c.on('close', () => { kids.delete(c); render(); });
     }
@@ -171,4 +199,13 @@
   // Beim allerersten Start gleich den QR-Code zeigen
   if (!list.length) $('qrBox').hidden = false;
   paintQrBtn(); render();
+
+  // Fehlt zu einer Frage der Ton (etwa weil das iPad Speicher geleert hat), fliegt sie aus der Liste.
+  // Sonst würde das Lern-iPad ewig auf sie warten und gar keine neuen Fragen übernehmen.
+  DB.keys().then(ids => {
+    const da = new Set(ids), weg = list.filter(q => !da.has(q.id)).length;
+    if (!weg) return;
+    list = list.filter(q => da.has(q.id)); changed();
+    say(weg === 1 ? 'Eine Aufnahme fehlte und wurde aus der Liste entfernt.' : weg + ' Aufnahmen fehlten und wurden aus der Liste entfernt.');
+  }).catch(console.error);
 })();

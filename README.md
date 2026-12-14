@@ -20,6 +20,7 @@ Fragen auf dem Lehrkraft-iPad einsprechen, auf dem Lern-iPad mit einem USB-Taste
 - Lern-iPad: Nach dem Öffnen einmal „Los geht’s“ antippen (iPad-Ton freischalten).
 - Der Taster spielt die aktuelle Frage. Weiteres Drücken wiederholt nur diese Frage, während des Abspielens passiert nichts.
 - Nach dem Hören erscheint **„Weiter“**. Nur Antippen führt zur nächsten Frage, keine Taste.
+- Sitzt niemand beim Kind, schaltet **„Weiter“ auf dem Lehrkraft-iPad** das Lern-iPad weiter. Dafür müssen beide Apps offen und online sein.
 
 ## Technik und Datenschutz
 
