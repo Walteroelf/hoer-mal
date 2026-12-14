@@ -5,8 +5,8 @@
     PeerJS-Server vermittelt nur den Verbindungsaufbau (keine Namen, keine Lerndaten).
   - BroadcastChannel (?net=bc): Testbetrieb, alle Seiten im selben Browser, ohne Internet.
 
-  FT.hostRoom(room, {onConn(conn), onStatus(s), onOpen(), onTaken()})   -> Lehrkraft-iPad
-  FT.joinRoom(room, {onData(d), onStatus(s), onOpen()})                  -> Lern-iPad
+  FT.hostRoom(room, {onConn(conn), onStatus(s), onOpen(), onTaken()})   -> Lehrkraft-Gerät
+  FT.joinRoom(room, {onData(d), onStatus(s), onOpen()})                  -> Lern-Gerät
   conn:  conn.send(obj), conn.on('data'|'close', fn), conn.close(), conn.open
 */
 (function (FT) {

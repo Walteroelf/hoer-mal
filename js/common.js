@@ -86,6 +86,28 @@ window.FT = window.FT || {};
     return { stop() { done = true; try { src && src.stop(); } catch (e) { /* egal */ } } };
   };
 
+  // Aufnahmen vom Laptop müssen auch auf dem iPad laufen: AAC (mp4) bleibt, alles andere wird zu WAV.
+  FT.recorder = stream => {
+    const aac = 'audio/mp4;codecs=mp4a.40.2';
+    return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(aac) ? new MediaRecorder(stream, { mimeType: aac }) : new MediaRecorder(stream);
+  };
+  FT.portable = async function (data, type) {
+    if (/^audio\/(mp4|x-m4a|aac|wav)/.test(type) && !/opus/i.test(type)) return { data, type };
+    const ctx = FT.unlock(), rate = 22050;
+    const buf = await new Promise((res, rej) => ctx.decodeAudioData(data.slice(0), res, rej));
+    const off = new OfflineAudioContext(1, Math.ceil(buf.duration * rate), rate), src = off.createBufferSource();
+    src.buffer = buf; src.connect(off.destination); src.start();
+    const pcm = (await off.startRendering()).getChannelData(0);
+    const out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+    const text = (at, t) => { for (let i = 0; i < t.length; i++) out.setUint8(at + i, t.charCodeAt(i)); };
+    text(0, 'RIFF'); out.setUint32(4, 36 + pcm.length * 2, true); text(8, 'WAVE'); text(12, 'fmt ');
+    out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+    text(36, 'data'); out.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+    return { data: out.buffer, type: 'audio/wav' };
+  };
+
   FT.makeQR = function (url) {
     const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
     const n = qr.getModuleCount(), cell = 8, q = 4, size = (n + q * 2) * cell;

@@ -9,7 +9,7 @@
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font-family: "Andika", sans-serif; color: #0D2B4E; font-size: 10.5pt; line-height: 1.4; }
-.blatt { width: 210mm; height: 296.8mm; padding: 13mm 14mm 10mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; gap: 4mm; }
+.blatt { width: 210mm; height: 296.8mm; padding: 13mm 14mm 10mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; gap: 3.5mm; }
 .blatt:last-child { break-after: auto; }
 .streifen { position: absolute; left: 0; right: 0; height: 3.5mm; background: linear-gradient(90deg,#4DB2E6 0 16.6%,#A6D27A 0 33.3%,#46A84A 0 50%,#FFD100 0 66.6%,#F39200 0 83.3%,#B9C1C8 0); }
 .oben { top: 0; } .unten { bottom: 0; }
@@ -24,7 +24,7 @@ p { margin: 0; }
 .qrkarte { border: 1mm solid #4DB2E6; border-radius: 4mm; overflow: hidden; text-align: center; padding-bottom: 3mm; }
 .qrkarte h2 { background: #4DB2E6; padding: 2mm; margin: 0 0 3mm; }
 .qrkarte.gruen { border-color: #46A84A; } .qrkarte.gruen h2 { background: #46A84A; }
-.qr svg { width: 34mm; height: 34mm; }
+.qr svg { width: 29mm; height: 29mm; }
 .adresse { font-size: 8.5pt; font-weight: 700; }
 .schritte { display: flex; flex-direction: column; gap: 2.5mm; margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .schritte li { counter-increment: s; position: relative; padding-left: 12mm; min-height: 8mm; }
@@ -39,30 +39,30 @@ td:first-child { font-weight: 700; width: 38%; }
 
 <section class="blatt">
   <div class="streifen oben"></div>
-  <div class="titel"><img src="../icons/icon-180.png" alt=""><div><h1>Hör mal!</h1><p class="unter">Fragen einsprechen, per Taster anhören</p></div></div>
-  <p>Die Lehrkraft spricht Fragen ein, das Kind hört sie mit einem USB-Taster, so oft es möchte. Weiter geht es nur durch Antippen von „Weiter“, nie durch den Taster.</p>
+  <div class="titel"><img src="../icons/icon-180.png" alt=""><div><h1>Hör mal!</h1><p class="unter">Fragen einsprechen, per Taster oder Antippen anhören</p></div></div>
+  <p>Die Lehrkraft spricht Fragen ein, das Kind hört sie mit einem USB-Taster oder durch Antippen des Bildschirms, so oft es möchte. Weiter geht es nur mit „Weiter“, nie durch den Taster. Beide Seiten laufen auf iPad und Laptop.</p>
 
   <div class="qrs">
-    <div class="qrkarte"><h2>Lehrkraft-iPad</h2><div class="qr" data-url="https://walteroelf.github.io/hoer-mal/lehrkraft.html"></div><p class="adresse">walteroelf.github.io/hoer-mal/lehrkraft.html</p></div>
-    <div class="qrkarte gruen"><h2>Lern-iPad</h2><div class="qr" data-url="https://walteroelf.github.io/hoer-mal/lernen.html"></div><p class="adresse">walteroelf.github.io/hoer-mal/lernen.html</p></div>
+    <div class="qrkarte"><h2>Lehrkraft-Gerät</h2><div class="qr" data-url="https://walteroelf.github.io/hoer-mal/lehrkraft.html"></div><p class="adresse">walteroelf.github.io/hoer-mal/lehrkraft.html</p></div>
+    <div class="qrkarte gruen"><h2>Lern-Gerät</h2><div class="qr" data-url="https://walteroelf.github.io/hoer-mal/lernen.html"></div><p class="adresse">walteroelf.github.io/hoer-mal/lernen.html</p></div>
   </div>
 
   <div>
     <h2>Einmal einrichten</h2>
     <ol class="schritte">
-      <li><b>QR-Code oben</b> mit der Kamera des passenden iPads scannen. In Safari „Teilen“ → „Zum Home-Bildschirm“. Ab jetzt <b>nur über dieses Symbol</b> öffnen.</li>
-      <li><b>iPads koppeln:</b> Auf dem Lern-iPad „QR-Code scannen“ antippen, Kamera erlauben und auf den QR-Code halten, den das Lehrkraft-iPad zeigt.</li>
-      <li><b>Taster anlernen:</b> Auf dem Lern-iPad das Zahnrad eine Sekunde halten, „Taster anlernen“, Taster drücken, „Fertig“.</li>
+      <li><b>iPad:</b> QR-Code oben mit der Kamera scannen, in Safari „Teilen“ → „Zum Home-Bildschirm“, dann <b>nur über dieses Symbol</b> öffnen. <b>Laptop:</b> Adresse im Browser eingeben und als Lesezeichen speichern.</li>
+      <li><b>Geräte koppeln:</b> Auf dem Lern-Gerät „QR-Code scannen“ und den Code des Lehrkraft-Geräts zeigen. Ohne Kamera: dort „Link kopieren“, am Lern-Gerät einfügen.</li>
+      <li><b>Taster anlernen:</b> Auf dem Lern-Gerät das Zahnrad eine Sekunde halten, „Taster anlernen“, Taster drücken, „Fertig“.</li>
     </ol>
   </div>
 
   <div>
     <h2>Im Unterricht</h2>
     <ol class="schritte">
-      <li><b>Beide Apps öffnen</b> (mit Internet). Auf dem Lern-iPad „Los geht’s“ antippen.</li>
-      <li><b>Lehrkraft-iPad:</b> „Neue Frage aufnehmen“, sprechen, zum Beenden den gelben Knopf antippen. Mikrofon erlauben.</li>
-      <li><b>Kind:</b> Taster drücken und zuhören. Nochmal drücken wiederholt dieselbe Frage.</li>
-      <li><b>„Weiter“ antippen:</b> Erst dann kommt die nächste Frage. Sitzt niemand beim Kind, geht „Weiter“ auch auf dem Lehrkraft-iPad.</li>
+      <li><b>Beide Apps öffnen</b> (mit Internet). Auf dem Lern-Gerät „Los geht’s“ antippen.</li>
+      <li><b>Lehrkraft-Gerät:</b> „Neue Frage aufnehmen“, sprechen, zum Beenden den gelben Knopf antippen. Mikrofon erlauben.</li>
+      <li><b>Kind:</b> Taster drücken oder Bildschirm antippen. Nochmal wiederholt dieselbe Frage.</li>
+      <li><b>„Weiter“ antippen:</b> Erst dann kommt die nächste Frage. Sitzt niemand beim Kind, geht „Weiter“ auch auf dem Lehrkraft-Gerät.</li>
     </ol>
   </div>
 
@@ -75,7 +75,7 @@ td:first-child { font-weight: 700; width: 38%; }
     </table>
   </div>
 
-  <div class="gelb"><b>Datenschutz:</b> Kein Konto, kein Cloud-Speicher. Die Aufnahmen liegen nur auf den iPads und gehen direkt von Gerät zu Gerät; ein öffentlicher Dienst (PeerJS) stellt nur die Verbindung her.</div>
+  <div class="gelb"><b>Datenschutz:</b> Kein Konto, kein Cloud-Speicher. Die Aufnahmen liegen nur auf diesen Geräten und gehen direkt von Gerät zu Gerät; ein öffentlicher Dienst (PeerJS) stellt nur die Verbindung her.</div>
   <div class="streifen unten"></div>
 </section>
 

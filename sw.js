@@ -1,6 +1,6 @@
 'use strict';
 /* Offline: zuerst aus dem Netz, ohne Netz aus dem Zwischenspeicher */
-const CACHE = 'hoer-mal-v4';
+const CACHE = 'hoer-mal-v5';
 const FILES = ['./', 'index.html', 'lehrer.html', 'schueler.html', 'lehrkraft.html', 'lernen.html', 'design.css', 'style.css',
   'js/common.js', 'js/net.js', 'js/lehrkraft.js', 'js/lernen.js',
   'lib/peerjs.min.js', 'lib/qrcode.js', 'lib/jsQR.js',

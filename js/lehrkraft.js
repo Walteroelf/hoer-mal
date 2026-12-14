@@ -1,5 +1,5 @@
 'use strict';
-/* Lehrkraft-iPad: Fragen aufnehmen, sortieren und an die Lern-iPads schicken */
+/* Lehrkraft-Gerät: Fragen aufnehmen, sortieren und an die Lern-Geräte schicken */
 (function () {
   const $ = id => document.getElementById(id);
   const DB = FT.audioDB('lehrer');
@@ -25,7 +25,7 @@
   async function record(replaceId) {
     if (rec) return;
     say(''); stopPlay();
-    if (!navigator.mediaDevices || !window.MediaRecorder) return say('Aufnehmen geht in diesem Browser nicht. Bitte Safari verwenden.');
+    if (!navigator.mediaDevices || !window.MediaRecorder) return say('Aufnehmen geht in diesem Browser nicht. Bitte Safari, Chrome oder Edge verwenden.');
     const me = rec = { replaceId: replaceId || '', mr: null, keep: true };
     render();
     let stream;
@@ -34,10 +34,10 @@
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (e) {
       rec = null; FT.audioMode('playback'); render();
-      return say('Das Mikrofon ist nicht freigegeben. Bitte in den Einstellungen für Safari erlauben und die Seite neu laden.');
+      return say('Das Mikrofon ist nicht freigegeben. Bitte im Browser erlauben und die Seite neu laden.');
     }
     const chunks = [], t0 = performance.now();
-    const mr = me.mr = new MediaRecorder(stream);
+    const mr = me.mr = FT.recorder(stream);
     mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = async () => {
       clearTimeout(me.timer); clearInterval(me.tick);
@@ -45,10 +45,11 @@
       FT.audioMode('playback');
       try {
         const sek = Math.max(1, Math.round((performance.now() - t0) / 1000));
-        const type = mr.mimeType || (chunks[0] && chunks[0].type) || 'audio/mp4';
-        const data = await new Blob(chunks, { type }).arrayBuffer();
+        const raw = mr.mimeType || (chunks[0] && chunks[0].type) || 'audio/mp4';
+        const bytes = await new Blob(chunks, { type: raw }).arrayBuffer();
         if (!me.keep) return;
-        if (!data.byteLength) return say('Die Aufnahme war leer. Bitte noch einmal.');
+        if (!bytes.byteLength) return say('Die Aufnahme war leer. Bitte noch einmal.');
+        const { data, type } = await FT.portable(bytes, raw);
         const q = { id: FT.rid(10), type, sek };
         await DB.put({ id: q.id, type, data });
         const i = list.findIndex(x => x.id === me.replaceId);
@@ -121,7 +122,7 @@
     $('neustart').disabled = !kids.size;
     paintRecBtn(); paintState();
   }
-  // Pro verbundenem Lern-iPad eine Zeile mit „Weiter“, falls dort niemand tippen kann
+  // Pro verbundenem Lern-Gerät eine Zeile mit „Weiter“, falls dort niemand tippen kann
   function paintKids() {
     const box = $('fern'); let nr = 0;
     kids.forEach((k, c) => {
@@ -138,7 +139,7 @@
         z.append(text, b); box.appendChild(z);
       }
       const [text, b] = k.zeile.children;
-      const wer = kids.size > 1 ? 'Lern-iPad ' + nr + ': ' : 'Lern-iPad: ';
+      const wer = kids.size > 1 ? 'Lern-Gerät ' + nr + ': ' : 'Lern-Gerät: ';
       const fertig = k.n > 0 && k.pos >= k.n;
       text.textContent = wer + (!k.n ? 'noch keine Frage' : fertig ? 'alle Fragen geschafft' :
         'Frage ' + (k.pos + 1) + ' von ' + k.n + (k.playing ? ', wird gerade gehört' : k.heard ? ', gehört' : ', noch nicht gehört'));
@@ -150,8 +151,8 @@
     let t;
     if (netState === 'taken') t = 'Diese Seite ist schon einmal offen. Bitte nur ein Fenster verwenden.';
     else if (netState !== 'open') t = 'verbinde … (Internet nötig)';
-    else if (!kids.size) t = 'bereit, noch kein Lern-iPad verbunden';
-    else t = kids.size === 1 ? 'Lern-iPad verbunden' : kids.size + ' Lern-iPads verbunden';
+    else if (!kids.size) t = 'bereit, noch kein Lern-Gerät verbunden';
+    else t = kids.size === 1 ? 'Lern-Gerät verbunden' : kids.size + ' Lern-Geräte verbunden';
     $('stand').textContent = t;
     paintKids();
   }
@@ -190,7 +191,13 @@
 
   /* ---------- Knöpfe ---------- */
   function paintQrBtn() { $('qrBtn').textContent = $('qrBox').hidden ? 'QR-Code zeigen' : 'QR-Code ausblenden'; }
-  $('qr').appendChild(FT.makeQR(new URL('lernen.html' + FT.netQuery + '#r=' + room, location.href).href));
+  const link = new URL('lernen.html' + FT.netQuery + '#r=' + room, location.href).href;
+  $('qr').appendChild(FT.makeQR(link));
+  // Für Laptops ohne Kamera: Link kopieren und auf dem Lern-Gerät einfügen
+  $('kopieren').onclick = async () => {
+    try { await navigator.clipboard.writeText(link); $('kopieren').textContent = 'Link kopiert'; }
+    catch (e) { prompt('Diesen Link auf dem Lern-Gerät einfügen:', link); }
+  };
   $('qrBtn').onclick = () => { $('qrBox').hidden = !$('qrBox').hidden; paintQrBtn(); };
   $('recBtn').onclick = () => { if (rec) stopRecord(); else record(); };
   $('neustart').onclick = () => { broadcast({ t: 'restart' }); say(''); };
@@ -201,7 +208,7 @@
   paintQrBtn(); render();
 
   // Fehlt zu einer Frage der Ton (etwa weil das iPad Speicher geleert hat), fliegt sie aus der Liste.
-  // Sonst würde das Lern-iPad ewig auf sie warten und gar keine neuen Fragen übernehmen.
+  // Sonst würde das Lern-Gerät ewig auf sie warten und gar keine neuen Fragen übernehmen.
   DB.keys().then(ids => {
     const da = new Set(ids), weg = list.filter(q => !da.has(q.id)).length;
     if (!weg) return;

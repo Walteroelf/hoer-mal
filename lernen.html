@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hör mal!">
-<title>Hör mal!: Lern-iPad</title>
+<title>Hör mal!: Lern-Gerät</title>
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="style.css">
@@ -21,10 +21,14 @@
 
 <!-- noch nicht gekoppelt -->
 <main id="vKoppeln" class="seite mitte" hidden>
-  <h1>Mit dem Lehrkraft-iPad verbinden</h1>
+  <h1>Mit dem Lehrkraft-Gerät verbinden</h1>
   <button type="button" class="knopf haupt riesig" id="scanBtn">QR-Code scannen</button>
   <video id="video" playsinline muted hidden></video>
   <button type="button" class="knopf" id="scanStop" hidden>Abbrechen</button>
+  <form id="linkForm" class="reihe">
+    <label>Ohne Kamera: Link einfügen <input type="text" id="linkFeld" autocomplete="off" spellcheck="false"></label>
+    <button type="submit" class="knopf">Verbinden</button>
+  </form>
   <p id="scanMeldung" class="meldung" role="alert" hidden></p>
 </main>
 
@@ -44,7 +48,7 @@
 
 <main id="vWarten" class="seite mitte" hidden>
   <h1>Noch keine Fragen da</h1>
-  <p id="wartenText">Sobald am Lehrkraft-iPad eine Frage aufgenommen ist, erscheint sie hier.</p>
+  <p id="wartenText">Sobald am Lehrkraft-Gerät eine Frage aufgenommen ist, erscheint sie hier.</p>
 </main>
 
 <!-- einmal nach dem Öffnen: iPad-Ton freischalten -->
@@ -58,7 +62,7 @@
     <div class="reihe"><h2>Einstellungen</h2><button type="button" class="knopf haupt" id="fertig">Fertig</button></div>
     <section class="karte">
       <h3>Taster</h3>
-      <p class="klein">USB-Taster melden sich wie eine Tastatur. Am iPad muss die Schaltersteuerung (Einstellungen → Bedienungshilfen) aus sein.</p>
+      <p class="klein">USB-Taster melden sich wie eine Tastatur. Am iPad muss dafür die Schaltersteuerung (Einstellungen → Bedienungshilfen) aus sein.</p>
       <p>Es zählt: <b id="tasten"></b></p>
       <div class="reihe links">
         <button type="button" class="knopf haupt" id="anlernen">Taster anlernen</button>

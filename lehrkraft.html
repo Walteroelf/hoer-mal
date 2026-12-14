@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hör mal! Fragen">
-<title>Hör mal!: Lehrkraft-iPad</title>
+<title>Hör mal!: Lehrkraft-Gerät</title>
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="style.css">
@@ -19,8 +19,10 @@
 <main class="seite">
   <div id="fern" aria-live="polite"></div>
   <section id="qrBox" class="karte mitte" hidden>
-    <p>Auf dem Lern-iPad die App öffnen, „QR-Code scannen“ antippen und hierauf halten.</p>
+    <p>Auf dem Lern-Gerät die App öffnen, „QR-Code scannen“ antippen und hierauf halten.</p>
     <div id="qr"></div>
+    <p class="klein">Ohne Kamera: Link kopieren und auf dem Lern-Gerät einfügen.</p>
+    <button type="button" class="knopf" id="kopieren">Link kopieren</button>
   </section>
 
   <button type="button" class="knopf haupt riesig" id="recBtn">Neue Frage aufnehmen</button>
@@ -29,8 +31,8 @@
   <ol id="liste" class="liste"></ol>
   <p id="leer" class="klein mitte">Noch keine Frage aufgenommen.</p>
 
-  <button type="button" class="knopf" id="neustart">Lern-iPad: wieder bei Frage 1 beginnen</button>
-  <p class="klein">Die Aufnahmen liegen nur auf diesem und dem Lern-iPad. Beim Übertragen gehen sie direkt von Gerät zu Gerät; ein öffentlicher Vermittlungsdienst (PeerJS) stellt nur die Verbindung her.</p>
+  <button type="button" class="knopf" id="neustart">Lern-Gerät: wieder bei Frage 1 beginnen</button>
+  <p class="klein">Die Aufnahmen liegen nur auf diesem und dem Lern-Gerät. Beim Übertragen gehen sie direkt von Gerät zu Gerät; ein öffentlicher Vermittlungsdienst (PeerJS) stellt nur die Verbindung her.</p>
 </main>
 
 <script src="lib/peerjs.min.js"></script>

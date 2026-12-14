@@ -1,8 +1,8 @@
 'use strict';
 /*
-  Lern-iPad.
+  Lern-Gerät.
   Der Taster spielt immer nur die aktuelle Frage ab. Zur nächsten Frage führt ausschließlich
-  ein Antippen von „Weiter“ (hier oder auf dem Lehrkraft-iPad), nie eine Taste.
+  ein Antippen von „Weiter“ (hier oder auf dem Lehrkraft-Gerät), nie eine Taste.
 */
 (function () {
   const $ = id => document.getElementById(id);
@@ -31,9 +31,9 @@
     $('nummer').textContent = view === 'vFrage' ? 'Frage ' + (pos + 1) + ' von ' + list.length : '';
     $('stand').textContent = !room ? '' : online ? 'verbunden' : 'nicht verbunden';
     $('play').classList.toggle('spielt', !!player);
-    $('hinweis').textContent = note || (player ? 'Hör gut zu …' : heard ? 'Noch einmal hören: Taster drücken.' : 'Drücke den Taster.');
+    $('hinweis').textContent = note || (player ? 'Hör gut zu …' : heard ? 'Noch einmal hören: Taster oder Bildschirm.' : 'Drücke den Taster oder tippe auf den Bildschirm.');
     $('weiter').style.visibility = heard && !player ? 'visible' : 'hidden';
-    report();                                           // das Lehrkraft-iPad zeigt denselben Stand
+    report();                                           // das Lehrkraft-Gerät zeigt denselben Stand
   }
 
   /* ---------- Fragen ---------- */
@@ -60,7 +60,12 @@
   const touchOnly = (el, fn) => el.addEventListener('click', e => { if (e.detail === 0) return; el.blur(); fn(); });
   touchOnly($('weiter'), () => { if (heard && !player && pos < list.length) goTo(pos + 1); });
   touchOnly($('vonVorne'), () => goTo(0));
-  touchOnly($('play'), playCurrent);
+  // Die ganze Fläche spielt ab. Der Streifen um „Weiter“ zählt nicht, damit Doppeltippen dort nichts abspielt.
+  $('vFrage').addEventListener('click', e => {
+    if (e.target.closest('.weiterplatz')) return;
+    if (e.target.closest('#play') && e.detail === 0) return;   // durch eine Taste ausgelöst
+    playCurrent();
+  });
   touchOnly($('startBtn'), () => { started = true; FT.audioMode('playback'); FT.unlock(); render(); });
 
   /* ---------- Taster ---------- */
@@ -69,6 +74,7 @@
 
   document.addEventListener('keydown', e => {
     if (MOD.includes(e.key) || e.metaKey || e.ctrlKey) return;
+    if (e.target.id === 'linkFeld') return;            // hier darf getippt werden
     if (e.target.matches && e.target.matches('select') && !learning) return;
     e.preventDefault();                                 // keine Taste darf je einen Knopf auslösen
     if (e.repeat) return;
@@ -90,7 +96,7 @@
     playCurrent();
   }, true);
   document.addEventListener('keyup', e => {
-    if (!(e.target.matches && e.target.matches('select'))) e.preventDefault();
+    if (!(e.target.matches && e.target.matches('select,#linkFeld'))) e.preventDefault();
   }, true);
 
   /* ---------- Einstellungen (Zahnrad 1 Sekunde halten) ---------- */
@@ -117,7 +123,7 @@
   touchOnly($('neuKoppeln'), () => { closeSettings(); couple(''); });
   $('sperre').addEventListener('change', () => { cfg.lockMs = Number($('sperre').value); saveCfg(); $('sperre').blur(); });
 
-  /* ---------- Neue Fragen vom Lehrkraft-iPad ---------- */
+  /* ---------- Neue Fragen vom Lehrkraft-Gerät ---------- */
   async function takeSet(items) {
     const job = incoming = { ids: items.map(q => q.id), missing: new Set() };
     const have = new Set(await DB.keys());
@@ -161,7 +167,7 @@
         if (d.t === 'set' && Array.isArray(d.list)) takeSet(d.list).catch(console.error);
         else if (d.t === 'audio') takeAudio(d).catch(e => { console.error(e); note = 'Speichern ging nicht.'; render(); });
         else if (d.t === 'restart') goTo(0);
-        // „Weiter“ vom Lehrkraft-iPad: nur wenn hier noch dieselbe Frage dran ist, sonst würde eine übersprungen
+        // „Weiter“ vom Lehrkraft-Gerät: nur wenn hier noch dieselbe Frage dran ist, sonst würde eine übersprungen
         else if (d.t === 'next' && d.i === pos && pos < list.length && !player) goTo(pos + 1);
       }
     });
@@ -211,7 +217,7 @@
         if (hit) {
           const r = FT.roomFrom(hit.data);
           if (r) { stopScan(); scanMsg(''); started = true; FT.unlock(); return couple(r); }
-          scanMsg('Das ist nicht der QR-Code vom Lehrkraft-iPad.');
+          scanMsg('Das ist nicht der QR-Code vom Lehrkraft-Gerät.');
         }
       }
       job.timer = setTimeout(look, 150);
@@ -219,6 +225,12 @@
   }
   $('scanBtn').onclick = () => { FT.unlock(); startScan(); };
   $('scanStop').onclick = stopScan;
+  $('linkForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = FT.roomFrom($('linkFeld').value.trim());
+    if (!r) return scanMsg('Das ist nicht der Link vom Lehrkraft-Gerät.');
+    stopScan(); scanMsg(''); $('linkFeld').value = ''; $('linkFeld').blur(); started = true; FT.unlock(); couple(r);
+  });
 
   // iPad war im Ruhezustand: Verbindung neu aufbauen
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && room && !online) connect(); });

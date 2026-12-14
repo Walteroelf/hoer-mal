@@ -14,4 +14,4 @@ Die App ist ein **Work in Progress** und wird ohne Gewähr bereitgestellt.
 
 - **Bibliotheken** (`lib/`): PeerJS (MIT), qrcode-generator von Kazuhiko Arase (MIT), jsQR (Apache 2.0, siehe `lib/jsQR-LICENSE.txt`).
 - **Schriften** (`schriften/`): Andika, SIL Open Font License 1.1.
-- **Verbindung:** Für die Verbindung zwischen den iPads wird der öffentliche PeerJS-Vermittlungsdienst (`0.peerjs.com`) genutzt.
+- **Verbindung:** Für die Verbindung zwischen den Geräten wird der öffentliche PeerJS-Vermittlungsdienst (`0.peerjs.com`) genutzt.

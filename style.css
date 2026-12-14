@@ -44,7 +44,7 @@ select { font: inherit; min-height: 48px; margin-left: var(--a-1); }
 .fern .name { flex: 1 1 220px; font-size: var(--gr-2); }
 .fern .knopf.riesig { min-width: 220px; }
 
-/* Lern-iPad */
+/* Lern-Gerät */
 .lernen { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .lernen .nummer { font-size: var(--gr-2); }
 .zahnrad { min-height: 48px; min-width: 48px; padding: var(--a-1); }
@@ -54,7 +54,9 @@ select { font: inherit; min-height: 48px; margin-left: var(--a-1); }
 @keyframes puls { to { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .lautsprecher.spielt { animation: none; } }
 .hinweis { font-size: var(--gr-2); margin: 0; min-height: 1.5em; }
-.weiterplatz { width: 100%; display: flex; justify-content: center; }
+.weiterplatz { width: 100%; display: flex; justify-content: center; min-height: 104px; align-items: center; }
+#vFrage { max-width: none; min-height: calc(100dvh - 90px); cursor: pointer; touch-action: manipulation; }
+input[type="text"] { font: inherit; min-height: 48px; padding: 0 var(--a-2); border: var(--rand-breite) solid var(--rand); border-radius: var(--rundung); max-width: 100%; }
 #video { width: min(100%, 480px); border-radius: var(--rundung-gross); }
 .deckel { position: fixed; inset: 0; z-index: 10; background: var(--hg); display: flex; align-items: center; justify-content: center; overflow: auto; }
 .deckel.oben { align-items: flex-start; padding-top: env(safe-area-inset-top); }
