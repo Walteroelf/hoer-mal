@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frage-Taste">
+<title>Frage-Taste: Schüler-iPad</title>
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="schueler">
+<header class="kopf">
+  <span id="nummer" class="nummer"></span>
+  <span id="stand" class="stand" role="status"></span>
+  <button type="button" class="knopf leise zahnrad" id="gear" aria-label="Einstellungen, eine Sekunde halten">
+    <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+  </button>
+</header>
+
+<!-- noch nicht gekoppelt -->
+<main id="vKoppeln" class="seite mitte" hidden>
+  <h1>Mit dem Lehrerinnen-iPad verbinden</h1>
+  <button type="button" class="knopf haupt riesig" id="scanBtn">QR-Code scannen</button>
+  <video id="video" playsinline muted hidden></video>
+  <button type="button" class="knopf" id="scanStop" hidden>Abbrechen</button>
+  <p id="scanMeldung" class="meldung" role="alert" hidden></p>
+</main>
+
+<!-- Fragen -->
+<main id="vFrage" class="seite mitte" hidden>
+  <button type="button" class="lautsprecher" id="play" aria-label="Frage anhören">
+    <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  </button>
+  <p id="hinweis" class="hinweis" role="status"></p>
+  <div class="weiterplatz"><button type="button" class="knopf weiter riesig" id="weiter" tabindex="-1">Weiter</button></div>
+</main>
+
+<main id="vFertig" class="seite mitte" hidden>
+  <h1>Alle Fragen geschafft!</h1>
+  <button type="button" class="knopf riesig" id="vonVorne" tabindex="-1">Noch einmal von vorne</button>
+</main>
+
+<main id="vWarten" class="seite mitte" hidden>
+  <h1>Noch keine Fragen da</h1>
+  <p id="wartenText">Sobald am Lehrerinnen-iPad eine Frage aufgenommen ist, erscheint sie hier.</p>
+</main>
+
+<!-- einmal nach dem Öffnen: iPad-Ton freischalten -->
+<div id="start" class="deckel" hidden>
+  <button type="button" class="knopf haupt riesig" id="startBtn" tabindex="-1">Los geht’s</button>
+</div>
+
+<!-- Einstellungen -->
+<div id="einst" class="deckel oben" hidden>
+  <div class="seite">
+    <div class="reihe"><h2>Einstellungen</h2><button type="button" class="knopf haupt" id="fertig">Fertig</button></div>
+    <section class="karte">
+      <h3>Taster</h3>
+      <p class="klein">USB-Taster melden sich wie eine Tastatur. Am iPad muss die Schaltersteuerung (Einstellungen → Bedienungshilfen) aus sein.</p>
+      <p>Es zählt: <b id="tasten"></b></p>
+      <div class="reihe links">
+        <button type="button" class="knopf haupt" id="anlernen">Taster anlernen</button>
+        <button type="button" class="knopf" id="loeschen">Angelernte löschen</button>
+      </div>
+      <p id="test" class="testfeld" role="status">Taster testen: jetzt drücken …</p>
+      <label>Sperrzeit gegen Doppeldrücke
+        <select id="sperre">
+          <option value="200">0,2 s</option><option value="400">0,4 s</option><option value="800">0,8 s</option><option value="1500">1,5 s</option>
+        </select>
+      </label>
+    </section>
+    <section class="karte">
+      <h3>Fragen und Verbindung</h3>
+      <div class="reihe links">
+        <button type="button" class="knopf" id="neustart">Wieder bei Frage 1 beginnen</button>
+        <button type="button" class="knopf" id="neuKoppeln">Neu verbinden (QR-Code)</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/jsQR.js"></script>
+<script src="js/common.js"></script>
+<script src="js/net.js"></script>
+<script src="js/schueler.js"></script>
+</body>
+</html>

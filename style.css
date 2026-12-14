@@ -1,0 +1,57 @@
+/* Frage-Taste: App-eigenes. Farben und Regeln kommen aus design.css */
+@font-face { font-family: "Andika"; src: url("schriften/andika-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("schriften/andika-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-family: var(--schrift); font-size: var(--gr-1); line-height: 1.45; background: var(--hg); color: var(--text); min-height: 100dvh; }
+h1 { font-size: var(--gr-3); margin: 0; font-weight: 400; }
+h2 { font-size: var(--gr-2); margin: 0; font-weight: 400; }
+h3 { font-size: var(--gr-2); margin: 0 0 var(--a-1); font-weight: 400; }
+
+.kopf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-2); padding: calc(var(--a-2) + env(safe-area-inset-top)) var(--a-3) var(--a-2); }
+.kopf .stand { margin-left: auto; color: var(--leise); }
+.seite { max-width: 760px; margin: 0 auto; padding: var(--a-2) var(--a-3) calc(var(--a-4) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--a-3); }
+.mitte { align-items: center; text-align: center; }
+.karte { background: var(--karte); border-radius: var(--rundung-gross); padding: var(--a-3); }
+.klein { font-size: 16px; color: var(--leise); }
+.meldung { color: var(--hinweis-text); margin: 0; }
+.reihe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a-2); }
+.reihe.links { justify-content: flex-start; }
+
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: var(--a-1); min-height: var(--knopf-hoehe); padding: var(--a-1) var(--a-3);
+  font: inherit; color: var(--text); background: var(--karte); border: var(--rand-breite) solid var(--rand); border-radius: var(--rundung);
+  text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.knopf.haupt { background: var(--app-akzent); border-color: var(--app-akzent); color: var(--dunkelblau); }
+.knopf.klein-knopf { min-height: 48px; padding: var(--a-1) var(--a-2); }
+.knopf.riesig { min-height: 96px; min-width: min(100%, 360px); font-size: var(--gr-3); }
+.knopf.weiter { background: var(--gruen); border-color: var(--gruen); color: var(--dunkelblau); }
+.knopf.laeuft { background: var(--gelb); border-color: var(--gelb); color: var(--dunkelblau); }
+.knopf:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--gelb); box-shadow: 0 0 0 6px var(--dunkelblau); }
+select { font: inherit; min-height: 48px; margin-left: var(--a-1); }
+
+.symbol { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+#qr canvas { width: min(80vw, 360px); height: auto; border-radius: var(--rundung); }
+.liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--a-2); }
+.frage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-1); padding: var(--a-2); }
+.frage .name { flex: 1 1 140px; font-size: var(--gr-2); }
+
+/* Schüler-iPad */
+.schueler { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.schueler .nummer { font-size: var(--gr-2); }
+.zahnrad { min-height: 48px; min-width: 48px; padding: var(--a-1); }
+.lautsprecher { width: min(62vw, 46vh, 380px); aspect-ratio: 1; border-radius: 50%; border: 0; background: var(--app-akzent); color: var(--dunkelblau); cursor: pointer; touch-action: manipulation; }
+.lautsprecher .symbol { width: 60%; height: 60%; stroke-width: 1.6; }
+.lautsprecher.spielt { background: var(--gelb); animation: puls 1s ease-in-out infinite alternate; }
+@keyframes puls { to { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .lautsprecher.spielt { animation: none; } }
+.hinweis { font-size: var(--gr-2); margin: 0; min-height: 1.5em; }
+.weiterplatz { width: 100%; display: flex; justify-content: center; }
+#video { width: min(100%, 480px); border-radius: var(--rundung-gross); }
+.deckel { position: fixed; inset: 0; z-index: 10; background: var(--hg); display: flex; align-items: center; justify-content: center; overflow: auto; }
+.deckel.oben { align-items: flex-start; padding-top: env(safe-area-inset-top); }
+.deckel .seite { width: 100%; }
+.testfeld { border: var(--rand-breite) dashed var(--rand); border-radius: var(--rundung); padding: var(--a-2); }

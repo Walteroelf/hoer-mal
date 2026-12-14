@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fragen">
+<title>Frage-Taste: Lehrerinnen-iPad</title>
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <h1>Fragen einsprechen</h1>
+  <span id="stand" class="stand" role="status">verbinde …</span>
+  <button type="button" class="knopf" id="qrBtn">QR-Code zeigen</button>
+</header>
+<main class="seite">
+  <section id="qrBox" class="karte mitte" hidden>
+    <p>Auf dem Schüler-iPad die App öffnen, „QR-Code scannen“ antippen und hierauf halten.</p>
+    <div id="qr"></div>
+  </section>
+
+  <button type="button" class="knopf haupt riesig" id="recBtn">Neue Frage aufnehmen</button>
+  <p id="meldung" class="meldung" role="alert" hidden></p>
+
+  <ol id="liste" class="liste"></ol>
+  <p id="leer" class="klein mitte">Noch keine Frage aufgenommen.</p>
+
+  <button type="button" class="knopf" id="neustart">Schüler-iPad: wieder bei Frage 1 beginnen</button>
+  <p class="klein">Die Aufnahmen liegen nur auf diesem und dem Schüler-iPad. Beim Übertragen gehen sie direkt von Gerät zu Gerät; ein öffentlicher Vermittlungsdienst (PeerJS) stellt nur die Verbindung her.</p>
+</main>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/net.js"></script>
+<script src="js/lehrer.js"></script>
+</body>
+</html>

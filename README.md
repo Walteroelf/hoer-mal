@@ -1,0 +1,30 @@
+# Frage-Taste
+
+Fragen auf dem Lehrerinnen-iPad einsprechen, auf dem Schüler-iPad mit einem USB-Taster anhören.
+
+**App:** https://walteroelf.github.io/frage-taste/
+
+## Einrichten (einmal)
+
+1. **Lehrerinnen-iPad:** `lehrer.html` in Safari öffnen, „Teilen“ → „Zum Home-Bildschirm“.
+2. **Schüler-iPad:** `schueler.html` in Safari öffnen, „Teilen“ → „Zum Home-Bildschirm“.
+3. Auf dem Schüler-iPad die App vom Home-Bildschirm öffnen, „QR-Code scannen“, auf den QR-Code des Lehrerinnen-iPads halten.
+4. **Taster anlernen:** Zahnrad oben rechts eine Sekunde halten → „Taster anlernen“ → Taster drücken.
+   Ohne Anlernen zählt jede Taste. Die Schaltersteuerung in den Bedienungshilfen muss aus sein.
+
+## Im Unterricht
+
+- Lehrerinnen-iPad: „Neue Frage aufnehmen“, sprechen, „Fertig“. Fragen lassen sich anhören, neu einsprechen, umsortieren, löschen.
+- Schüler-iPad: Nach dem Öffnen einmal „Los geht’s“ antippen (iPad-Ton freischalten).
+- Der Taster spielt die aktuelle Frage. Weiteres Drücken wiederholt nur diese Frage, während des Abspielens passiert nichts.
+- Nach dem Hören erscheint **„Weiter“**. Nur Antippen führt zur nächsten Frage, keine Taste.
+
+## Technik und Datenschutz
+
+HTML und JavaScript ohne Build-Schritt, GitHub Pages. Kein Konto, kein Cloud-Speicher. Die Aufnahmen liegen nur auf den
+beiden iPads und gehen per WebRTC direkt von Gerät zu Gerät (PeerJS vermittelt nur den Verbindungsaufbau). Zum Übertragen
+müssen beide Apps offen sein und Internet haben. Bereits übertragene Fragen laufen auch ohne Internet.
+
+Lokal testen: `python3 -m http.server 8766`, dann `lehrer.html?net=bc` und `schueler.html?net=bc` im selben Browser.
+
+© 2026 Walteroelf · [CC BY-NC-SA 4.0](LICENSE.md)

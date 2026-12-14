@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frage-Taste</title>
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="seite mitte">
+  <h1>Frage-Taste</h1>
+  <p>Fragen einsprechen auf dem einen iPad, mit dem Taster anhören auf dem anderen.</p>
+  <a class="knopf haupt riesig" href="lehrer.html">Lehrerinnen-iPad</a>
+  <a class="knopf riesig" href="schueler.html">Schüler-iPad</a>
+  <p class="klein">Tipp: Die passende Seite öffnen, dann „Teilen“ → „Zum Home-Bildschirm“. Erst danach in dieser App den QR-Code scannen.</p>
+</main>
+<script src="js/common.js"></script>
+<script>
+  // ?net=bc bleibt beim Weiterklicken erhalten (Testbetrieb)
+  document.querySelectorAll('a.knopf').forEach(a => { a.href += FT.netQuery; });
+</script>
+</body>
+</html>
