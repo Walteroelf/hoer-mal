@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hör mal! – Anleitung</title>
+<style>
+@font-face { font-family: "Andika"; src: url("../schriften/andika-400.woff2"); font-weight: 400; }
+@font-face { font-family: "Andika"; src: url("../schriften/andika-700.woff2"); font-weight: 700; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Andika", sans-serif; color: #0D2B4E; font-size: 10.5pt; line-height: 1.4; }
+.blatt { width: 210mm; height: 296.8mm; padding: 13mm 14mm 10mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; gap: 5mm; }
+.blatt:last-child { break-after: auto; }
+.streifen { position: absolute; left: 0; right: 0; height: 3.5mm; background: linear-gradient(90deg,#4DB2E6 0 16.6%,#A6D27A 0 33.3%,#46A84A 0 50%,#FFD100 0 66.6%,#F39200 0 83.3%,#B9C1C8 0); }
+.oben { top: 0; } .unten { bottom: 0; }
+h1 { font-size: 30pt; margin: 0; line-height: 1.15; }
+h2 { font-size: 15pt; margin: 0 0 2mm; }
+h3 { font-size: 11.5pt; margin: 0 0 1mm; }
+p { margin: 0; }
+.unter { color: #9A4F00; font-weight: 700; font-size: 12.5pt; }
+.titel { display: flex; align-items: center; gap: 6mm; }
+.titel img { width: 22mm; height: 22mm; border-radius: 5mm; }
+.qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.qrkarte { border: 1mm solid #4DB2E6; border-radius: 4mm; overflow: hidden; text-align: center; padding-bottom: 3mm; }
+.qrkarte h2 { background: #4DB2E6; padding: 2mm; margin: 0 0 3mm; }
+.qrkarte.gruen { border-color: #46A84A; } .qrkarte.gruen h2 { background: #46A84A; }
+.qr svg { width: 37mm; height: 37mm; }
+.adresse { font-size: 8.5pt; font-weight: 700; }
+.schritte { display: flex; flex-direction: column; gap: 2.5mm; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.schritte li { counter-increment: s; position: relative; padding-left: 12mm; min-height: 8mm; }
+.schritte li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 8mm; height: 8mm; border-radius: 50%; background: #FFD100; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.bilder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; text-align: center; font-size: 9pt; font-weight: 700; }
+.ipad { border: .4mm solid #B9C1C8; border-radius: 3mm; height: 48mm; background: #EEF5FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5mm; margin-bottom: 1.5mm; font-weight: 400; padding: 3mm; }
+.k { border-radius: 2mm; padding: 1.2mm 4mm; background: #4DB2E6; width: 100%; }
+.zeile { display: flex; justify-content: space-between; align-items: center; width: 100%; background: #fff; border-radius: 2mm; padding: 1.2mm 2mm; font-size: 8pt; }
+.zeile span:last-child { border: .3mm solid #6E8094; border-radius: 1.5mm; padding: 0 2mm; }
+.kreis { width: 24mm; height: 24mm; border-radius: 50%; background: #4DB2E6; display: flex; align-items: center; justify-content: center; }
+.kreis svg { width: 60%; height: 60%; fill: none; stroke: #0D2B4E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.weiter { background: #46A84A; width: 75%; }
+.kaesten { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.kasten { border: .4mm solid #B9C1C8; border-left: 2mm solid #F39200; border-radius: 3mm; padding: 3mm 4mm; }
+.kasten.gruen { border-left-color: #46A84A; }
+.gelb { border: .8mm solid #FFD100; background: #FFF8D6; border-radius: 3mm; padding: 3mm 5mm; }
+table { border-collapse: collapse; width: 100%; }
+td { border-bottom: .3mm solid #D5DEE6; padding: 2mm 3mm 2mm 0; vertical-align: top; }
+td:first-child { font-weight: 700; width: 38%; }
+</style>
+</head>
+<body>
+
+<section class="blatt">
+  <div class="streifen oben"></div>
+  <div class="titel"><img src="../icons/icon-180.png" alt=""><div><h1>Hör mal!</h1><p class="unter">Fragen einsprechen, per Taster anhören</p></div></div>
+  <p>Die Lehrkraft spricht ihre Fragen auf einem iPad ein. Das Kind hört sie auf seinem iPad mit einem USB-Taster, so oft es möchte. Zur nächsten Frage geht es erst, wenn jemand auf dem Bildschirm „Weiter“ antippt. Mehrfaches Drücken springt also nie weiter.</p>
+
+  <div>
+    <h2>Einmal einrichten</h2>
+    <p>Jeden QR-Code mit der <b>Kamera</b> des passenden iPads scannen.</p>
+  </div>
+  <div class="qrs">
+    <div class="qrkarte"><h2>Lehrerinnen-iPad</h2><div class="qr" data-url="https://walteroelf.github.io/hoer-mal/lehrer.html"></div><p class="adresse">walteroelf.github.io/hoer-mal/lehrer.html</p></div>
+    <div class="qrkarte gruen"><h2>Schüler-iPad</h2><div class="qr" data-url="https://walteroelf.github.io/hoer-mal/schueler.html"></div><p class="adresse">walteroelf.github.io/hoer-mal/schueler.html</p></div>
+  </div>
+
+  <ol class="schritte">
+    <li><b>Auf den Home-Bildschirm legen</b> (beide iPads): In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Ab jetzt die App <b>nur noch über dieses Symbol</b> öffnen.</li>
+    <li><b>iPads koppeln:</b> Auf dem Lehrerinnen-iPad erscheint ein eigener QR-Code (sonst oben „QR-Code zeigen“). Auf dem Schüler-iPad „QR-Code scannen“ antippen, die Kamera erlauben und auf diesen Code halten.</li>
+    <li><b>Taster einstecken und anlernen:</b> Auf dem Schüler-iPad das Zahnrad oben rechts eine Sekunde gedrückt halten, „Taster anlernen“ antippen, Taster drücken, „Fertig“.</li>
+  </ol>
+
+  <div class="gelb"><b>Taster tut nichts?</b> Am Schüler-iPad unter Einstellungen → Bedienungshilfen die <b>Schaltersteuerung ausschalten</b>.</div>
+  <div class="streifen unten"></div>
+</section>
+
+<section class="blatt">
+  <div class="streifen oben"></div>
+  <div><h1>Hör mal!</h1><p class="unter">Kurzanleitung zum Aufhängen</p></div>
+
+  <div class="bilder">
+    <div><div class="ipad"><div class="k">Neue Frage aufnehmen</div><div class="zeile"><span>Frage 1 · 4 s</span><span>Anhören</span></div><div class="zeile"><span>Frage 2 · 6 s</span><span>Anhören</span></div></div>Lehrerin: einsprechen</div>
+    <div><div class="ipad">Frage 1 von 2<div class="kreis"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></div>Drücke den Taster.</div>Kind: Taster drücken</div>
+    <div><div class="ipad">Frage 1 von 2<div class="kreis"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><div class="k weiter">Weiter</div></div>Danach: „Weiter“ antippen</div>
+  </div>
+
+  <div>
+    <h2>So läuft es ab</h2>
+    <ol class="schritte">
+      <li><b>Beide Apps öffnen.</b> Internet an. Auf dem Schüler-iPad einmal „Los geht’s“ antippen (schaltet den Ton frei).</li>
+      <li><b>Frage einsprechen:</b> „Neue Frage aufnehmen“ antippen, sprechen, zum Beenden auf den gelben Knopf tippen. Beim ersten Mal das Mikrofon erlauben. Die Frage wird gleich übertragen.</li>
+      <li><b>Taster drücken:</b> Die Frage wird abgespielt. Nochmal drücken wiederholt dieselbe Frage.</li>
+      <li><b>„Weiter“ antippen:</b> Der grüne Knopf erscheint nach dem Hören. Erst dann kommt die nächste Frage.</li>
+    </ol>
+  </div>
+
+  <div class="kaesten">
+    <div class="kasten gruen"><h3>Fragen ändern</h3><p>Auf dem Lehrerinnen-iPad: <b>Anhören</b>, <b>Neu</b> einsprechen, mit den Pfeilen umsortieren, <b>Löschen</b>. Eine neue Runde startet „Schüler-iPad: wieder bei Frage 1 beginnen“.</p></div>
+    <div class="kasten"><h3>Datenschutz</h3><p>Kein Konto, kein Cloud-Speicher. Die Aufnahmen liegen nur auf den iPads und gehen direkt von Gerät zu Gerät. Ein öffentlicher Dienst (PeerJS) stellt nur die Verbindung her.</p></div>
+  </div>
+
+  <div>
+    <h2>Wenn etwas nicht klappt</h2>
+    <table>
+      <tr><td>„nicht verbunden“</td><td>Internet prüfen. Beide Apps müssen offen und die iPads wach sein. Kurz warten.</td></tr>
+      <tr><td>Kein Ton</td><td>Lautstärke am Schüler-iPad hochstellen, App schließen, neu öffnen, „Los geht’s“ antippen.</td></tr>
+      <tr><td>Taster tut nichts</td><td>Schaltersteuerung aus? Sonst im Zahnrad-Menü „Angelernte löschen“ und neu anlernen.</td></tr>
+      <tr><td>Kopplung klappt nicht</td><td>Im Zahnrad-Menü „Neu verbinden (QR-Code)“ und den Code vom Lehrerinnen-iPad scannen.</td></tr>
+    </table>
+  </div>
+
+  <div class="gelb">Ohne Internet laufen die bereits übertragenen Fragen weiter. Neue Fragen kommen erst an, wenn beide iPads wieder online sind.</div>
+  <div class="streifen unten"></div>
+</section>
+
+<script src="../lib/qrcode.js"></script>
+<script>
+  document.querySelectorAll('.qr').forEach(e => {
+    const q = qrcode(0, 'M'); q.addData(e.dataset.url); q.make();
+    const n = q.getModuleCount(); let p = '';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) p += 'M' + k + ' ' + r + 'h1v1h-1z';
+    e.innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="#0D2B4E" d="' + p + '"/></svg>';
+  });
+</script>
+</body>
+</html>

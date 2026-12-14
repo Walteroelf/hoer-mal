@@ -1,8 +1,10 @@
-# Frage-Taste
+# Hör mal!
 
 Fragen auf dem Lehrerinnen-iPad einsprechen, auf dem Schüler-iPad mit einem USB-Taster anhören.
 
-**App:** https://walteroelf.github.io/frage-taste/
+**App:** https://walteroelf.github.io/hoer-mal/
+
+**Anleitung als PDF:** [infoblatt/Hoer-mal-Anleitung.pdf](infoblatt/Hoer-mal-Anleitung.pdf)
 
 ## Einrichten (einmal)
 

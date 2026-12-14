@@ -1,9 +1,9 @@
 'use strict';
-/* Frage-Taste: gemeinsame Hilfen (Speicher, Aufnahmen, QR, Ton) */
+/* Hör mal!: gemeinsame Hilfen (Speicher, Aufnahmen, QR, Ton) */
 window.FT = window.FT || {};
 (function (FT) {
   FT.VERSION = '1.0.0';
-  FT.PREFIX = 'frage-taste-kme-';
+  FT.PREFIX = 'hoer-mal-kme-';
   FT.qs = new URLSearchParams(location.search);
   // ?net=bc: Testbetrieb ohne Internet, alle Seiten im selben Browser (BroadcastChannel)
   FT.NET = FT.qs.get('net') === 'bc' ? 'bc' : 'peer';
@@ -35,7 +35,7 @@ window.FT = window.FT || {};
   FT.audioDB = function (name) {
     let dbp = null;
     const open = () => dbp || (dbp = new Promise((res, rej) => {
-      const r = indexedDB.open('frage-taste-' + name, 1);
+      const r = indexedDB.open('hoer-mal-' + name, 1);
       r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'id' });
       r.onsuccess = () => res(r.result);
       r.onerror = () => { dbp = null; rej(r.error); };
