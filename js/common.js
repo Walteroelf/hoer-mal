@@ -34,19 +34,36 @@ window.FT = window.FT || {};
   // name: 'lehrer' oder 'schueler', damit sich beide Seiten im selben Browser nicht stören
   FT.audioDB = function (name) {
     let dbp = null;
+    // Safari beendet die Verbindung zum Speicher gern, wenn die App im Hintergrund war. Dann gibt es eine neue.
     const open = () => dbp || (dbp = new Promise((res, rej) => {
       const r = indexedDB.open('hoer-mal-' + name, 1);
       r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'id' });
-      r.onsuccess = () => res(r.result);
+      r.onsuccess = () => {
+        const db = r.result;
+        db.onclose = db.onversionchange = () => { dbp = null; try { db.close(); } catch (e) { /* egal */ } };
+        res(db);
+      };
       r.onerror = () => { dbp = null; rej(r.error); };
     }));
-    const run = async (mode, fn) => {
-      const db = await open();
-      return new Promise((res, rej) => {
+    const once = (mode, fn) => open().then(db => new Promise((res, rej) => {
+      try {
         const t = db.transaction('q', mode), q = fn(t.objectStore('q'));
         t.oncomplete = () => res(q && q.result);
-        t.onerror = t.onabort = () => rej(t.error);
-      });
+        t.onerror = t.onabort = () => rej(t.error || new Error('Speicher abgebrochen'));
+      } catch (e) { rej(e); }
+    }));
+    // Antwortet der Speicher nicht in 4 s oder meldet einen Fehler, wird einmal mit neuer Verbindung wiederholt.
+    // Alle Aufträge (lesen, schreiben, löschen) sind gefahrlos wiederholbar.
+    const run = async (mode, fn) => {
+      for (let versuch = 0; ; versuch++) {
+        let timer;
+        try {
+          return await Promise.race([once(mode, fn), new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('Speicher antwortet nicht')), 4000); })]);
+        } catch (e) {
+          dbp = null;
+          if (versuch >= 1) throw e;
+        } finally { clearTimeout(timer); }
+      }
     };
     return {
       get: id => run('readonly', s => s.get(id)),
@@ -62,28 +79,34 @@ window.FT = window.FT || {};
   FT.audioMode = m => { try { if (navigator.audioSession) navigator.audioSession.type = m; } catch (e) { /* egal */ } };
   FT.unlock = function () {
     try {
-      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!actx || actx.state === 'closed') actx = new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state !== 'running') actx.resume();
     } catch (e) { console.error(e); }
     return actx;
   };
+  // Ein festgefahrener Ton-Baustein (iPad nach Ruhezustand oder Anruf) wird verworfen. Der nächste Druck legt einen neuen an.
+  FT.resetAudio = function () { const c = actx; actx = null; try { c && c.close(); } catch (e) { /* egal */ } };
+  FT.audioRunning = () => !!actx && actx.state === 'running'; 
   // Spielt eine Aufnahme ab. Gibt { stop() } zurück, onEnd kommt genau einmal.
   FT.play = function (rec, onEnd, onError) {
-    let src = null, done = false;
-    const end = () => { if (done) return; done = true; onEnd && onEnd(); };
-    const fail = e => { console.error(e); if (done) return; done = true; onError && onError(e); };
+    let src = null, done = false, wache = null;
+    const finish = cb => { if (done) return; done = true; clearTimeout(wache); cb && cb(); };
+    const end = () => finish(onEnd);
+    const fail = e => { console.error(e); finish(() => onError && onError(e)); };
     FT.audioMode('playback');
     const ctx = FT.unlock();
+    // Wächter 1: Startet der Ton nicht binnen 6 s (Entschlüsseln hängt, Ton gesperrt), ist der Taster wieder frei
+    wache = setTimeout(() => { FT.resetAudio(); fail(new Error('Ton startet nicht')); }, 6000);
     new Promise((res, rej) => ctx.decodeAudioData(rec.data.slice(0), res, rej)).then(async buf => {
       // Nach dem Ruhezustand oder einer Aufnahme braucht das iPad einen Moment, bis der Ton wieder läuft
       if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 800))]);
       if (done) return;
-      if (ctx.state !== 'running') return fail(new Error('Ton ist gesperrt'));
+      if (ctx.state !== 'running') { FT.resetAudio(); return fail(new Error('Ton ist gesperrt')); }
       src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.onended = end; src.start();
-      // Sicherheitsnetz: meldet das iPad das Ende nicht, bleibt der Taster trotzdem nicht blockiert
-      setTimeout(end, buf.duration * 1000 + 1500);
+      // Wächter 2: meldet das iPad das Ende nicht, bleibt der Taster trotzdem nicht blockiert
+      clearTimeout(wache); wache = setTimeout(end, buf.duration * 1000 + 1500);
     }).catch(fail);
-    return { stop() { done = true; try { src && src.stop(); } catch (e) { /* egal */ } } };
+    return { stop() { finish(); try { src && src.stop(); } catch (e) { /* egal */ } } };
   };
 
   // Aufnahmen vom Laptop müssen auch auf dem iPad laufen: AAC (mp4) bleibt, alles andere wird zu WAV.

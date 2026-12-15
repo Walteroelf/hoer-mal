@@ -48,7 +48,7 @@
     let rec = null;
     try { rec = await DB.get(id); } catch (e) { console.error(e); }
     if (token.off) return;
-    const fail = () => { player = null; note = 'Ton ging nicht. Bitte noch einmal drücken.'; render(); };
+    const fail = () => { player = null; note = 'Ton ging nicht. Bitte noch einmal drücken oder den Bildschirm antippen.'; render(); };
     if (!rec) return fail();
     player = FT.play(rec, () => { player = null; heard = true; savePos(); render(); }, fail);
     render();
@@ -232,8 +232,18 @@
     stopScan(); scanMsg(''); $('linkFeld').value = ''; $('linkFeld').blur(); started = true; FT.unlock(); couple(r);
   });
 
-  // iPad war im Ruhezustand: Verbindung neu aufbauen
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && room && !online) connect(); });
+  // iPad war im Ruhezustand oder die App im Hintergrund: Verbindung neu aufbauen, hängende Wiedergabe lösen.
+  // Ein nicht mehr laufender Ton-Baustein wird verworfen, der nächste Druck oder Tipp legt einen neuen an.
+  function wiederda() {
+    if (document.visibilityState !== 'visible') return;
+    stopPlay(); note = '';
+    if (!FT.audioRunning()) FT.resetAudio();
+    render();
+    if (room && !online) connect();
+  }
+  document.addEventListener('visibilitychange', wiederda);
+  addEventListener('pageshow', wiederda);
+  FT.audioMode('playback');
 
   // Aufruf über den QR-Code mit der Kamera-App
   const fromUrl = FT.roomFrom(location.hash);
